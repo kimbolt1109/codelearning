@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether — C++ Video Learning & Consensus Academy</title>
+  <meta name="description" content="An interactive video training platform for Project Aether, to master C++20/23, systems programming, and decentralized consensus.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome for premium icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span>AETHER</span>
+        </div>
+        <div class="subtitle">Video Academy</div>
+      </div>
+      
+      <!-- Global Progress Meter -->
+      <div class="global-progress">
+        <div class="progress-info">
+          <span class="progress-label">Hub Completion</span>
+          <span class="progress-value" id="global-progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="global-progress-bar"></div>
+        </div>
+      </div>
+      
+      <!-- Search Box -->
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="global-search" class="search-input" placeholder="Search concepts, lectures...">
+        </div>
+      </div>
+      
+      <!-- Sidebar Nav list -->
+      <nav class="sidebar-nav" id="sidebar-menu">
+        <!-- Dynamically loaded from app.js -->
+        <span class="nav-section-title">Core Engine Path</span>
+        <!-- Phases will render here -->
+        <span class="nav-section-title">Reference & Video Hubs</span>
+        <!-- Custom items will render here -->
+      </nav>
+      
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-btn" id="btn-reset-data" title="Reset all local progress data">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+        <span>v2.0.0</span>
+        <button class="sidebar-footer-btn" id="btn-backup-data" title="Backup or Restore data">
+          <i class="fa-solid fa-database"></i>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Active Header -->
+      <header class="main-header" id="main-view-header">
+        <div class="main-header-info">
+          <h1 id="active-title">Phase 1: Modern C++20/23 Mastery</h1>
+          <div class="phase-meta">
+            <span class="phase-duration" id="active-duration">
+              <i class="fa-regular fa-clock"></i>
+              <span id="active-duration-text">Weeks 2–7</span>
+            </span>
+            <span class="phase-progress-widget">
+              <i class="fa-solid fa-chart-line"></i>
+              <span id="active-progress-stats">0 of 0 completed</span>
+            </span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Search Results Pane (Initially Hidden) -->
+      <section id="search-results-panel" class="card" style="display: none; margin-bottom: 24px;">
+        <div class="card-title">
+          <div class="card-title-left">
+            <i class="fa-solid fa-list-check" style="color: var(--color-primary);"></i>
+            <span>Search Results</span>
+          </div>
+        </div>
+        <div class="checklist" id="search-results-list">
+          <!-- Search matches dynamically injected -->
+        </div>
+      </section>
+
+      <!-- Split Layout Container (Handles side-by-side player & notes) -->
+      <div class="workspace-layout" id="workspace-wrapper">
+        
+        <!-- 1. LEFT WORKSPACE: YouTube Iframe Media Player -->
+        <div class="video-workspace-card card" id="video-player-pane">
+          <div class="video-title-bar">
+            <span class="video-active-title" id="active-playing-title">Lecture: Loading...</span>
+            <button class="video-close-btn" id="btn-close-video-pane" title="Close video player">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="video-player-container">
+            <iframe id="youtube-iframe-player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          
+          <!-- Video notes linked to currently playing video -->
+          <div class="notes-container" id="video-specific-notes-panel">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <span class="notes-label"><i class="fa-regular fa-note-sticky"></i> Lecture Study Notes</span>
+              <button class="action-btn" id="btn-check-video-done" style="margin-top: -4px;">
+                <i class="fa-regular fa-square"></i> Mark Complete
+              </button>
+            </div>
+            <textarea class="notes-textarea" id="video-notes" placeholder="Take detailed notes while watching the lecture. Your thoughts will auto-save to browser storage."></textarea>
+            <div class="notes-status" id="video-notes-status">Notes saved locally</div>
+          </div>
+        </div>
+
+        <!-- 2. RIGHT WORKSPACE: Core Study Area -->
+        <div class="study-material-card">
+          
+          <!-- Phase Study Portal -->
+          <section id="phase-content-panel" class="card focused">
+            <!-- Phase Overview -->
+            <div id="phase-overview-section">
+              <p class="phase-intro-text" id="phase-intro"></p>
+            </div>
+            
+            <!-- Interactive Tabs -->
+            <div class="tabs-container">
+              <div class="tabs-header" id="tabs-header-list">
+                <!-- Dynamic tab buttons -->
+              </div>
+              
+              <div class="tabs-content" id="tabs-content-panes">
+                
+                <!-- 1. PREREQUISITES TAB -->
+                <div class="tab-pane" id="pane-prerequisites">
+                  <div class="phase-intro-text" id="prerequisites-content">
+                    <!-- Raw HTML of prerequisites injected here -->
+                  </div>
+                </div>
+                
+                <!-- 2. CONCEPTS TAB -->
+                <div class="tab-pane" id="pane-concepts">
+                  <div class="checklist" id="concepts-checklist">
+                    <!-- Checkbox elements dynamically created -->
+                  </div>
+                </div>
+                
+                <!-- 3. CODE PATTERNS TAB -->
+                <div class="tab-pane" id="pane-code">
+                  <div class="code-patterns-list" id="code-patterns-container">
+                    <!-- Code blocks with active recall & practice -->
+                  </div>
+                </div>
+                
+                <!-- 4. SWE SKILLS TAB -->
+                <div class="tab-pane" id="pane-skills">
+                  <div class="checklist" id="skills-checklist">
+                    <!-- Checkbox elements dynamically created -->
+                  </div>
+                </div>
+                
+                <!-- 5. SECURITY ANGLE TAB -->
+                <div class="tab-pane" id="pane-security">
+                  <div class="checklist" id="security-checklist">
+                    <!-- Checkbox elements dynamically created -->
+                  </div>
+                </div>
+                
+                <!-- 6. RESOURCES TAB -->
+                <div class="tab-pane" id="pane-resources">
+                  <div class="resources-grid" id="resources-grid-container">
+                    <!-- Dynamic Playable video cards -->
+                  </div>
+                </div>
+                
+                <!-- 7. MINI-PROJECT TAB -->
+                <div class="tab-pane" id="pane-project">
+                  <div class="phase-intro-text" id="project-description">
+                    <!-- Mini project description -->
+                  </div>
+                  <div class="notes-container">
+                    <span class="notes-label"><i class="fa-regular fa-pen-to-square"></i> Project Sandbox Notes</span>
+                    <textarea class="notes-textarea" id="phase-notes" placeholder="Write outlines, build scripts, or drafts of your program here. Autosaves locally."></textarea>
+                    <div class="notes-status" id="notes-status-indicator">Changes saved locally</div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </section>
+
+          <!-- Lecture Courses Directory Panel (replaces Bookshelf) -->
+          <section id="courses-panel" class="card" style="display: none;">
+            <div class="card-title" id="course-list-title-bar">
+              <div class="card-title-left">
+                <i class="fa-solid fa-graduation-cap" style="color: var(--color-secondary);"></i>
+                <span>Open-Source Video Lecture Hubs</span>
+              </div>
+            </div>
+            
+            <!-- Dynamic course view -->
+            <div id="course-cards-wrapper" class="courses-grid">
+              <!-- Grid of courses rendered here -->
+            </div>
+
+            <!-- Single Course Detail View (loaded inside courses panel when clicked) -->
+            <div id="course-detail-view" class="course-detail-view" style="display: none;">
+              <!-- Playlist selector column -->
+              <div class="lecture-playlist-sidebar">
+                <div class="playlist-header-title" id="playlist-course-name">Course Playlist</div>
+                <div id="playlist-items-container">
+                  <!-- Playlist item rows -->
+                </div>
+              </div>
+              <!-- Course description/status panel -->
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="card-title">
+                  <div class="card-title-left">
+                    <i class="fa-solid fa-chalkboard-user" style="color: var(--color-primary);"></i>
+                    <span id="active-course-desc-title">Lecture Context</span>
+                  </div>
+                  <button class="action-btn" id="btn-back-to-courses"><i class="fa-solid fa-arrow-left"></i> Course List</button>
+                </div>
+                <p class="phase-intro-text" id="active-course-desc">Select a lecture from the playlist to load the video and begin taking notes.</p>
+                <div class="checklist-item" id="active-course-welcome-btn" style="border-color: rgba(0, 229, 255, 0.15); background: rgba(0, 229, 255, 0.02); display: flex;">
+                  <div class="checklist-text">Click any lecture on the left to display the video player and load study logs.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Master Reference Panel -->
+          <section id="master-ref-panel" class="card" style="display: none;">
+            <div class="card-title">
+              <div class="card-title-left">
+                <i class="fa-solid fa-code-fork" style="color: var(--color-primary);"></i>
+                <span>Master Reference: 15 Structures to Memorize Cold</span>
+              </div>
+            </div>
+            <p class="phase-intro-text" style="margin-bottom: 20px;">
+              To complete Project Aether, you must write these 15 patterns from memory, completely from scratch. 
+              Click <strong>Quiz Me</strong> to blur the code, or open <strong>Practice</strong> to evaluate your matching accuracy.
+            </p>
+            <div class="code-patterns-list" id="master-ref-container">
+              <!-- Master Reference blocks dynamically injected -->
+            </div>
+          </section>
+          
+        </div>
+      </div>
+      
+    </main>
+  </div>
+
+  <!-- Toast Element -->
+  <div class="toast" id="app-toast">Note Saved Successfully!</div>
+
+  <!-- Import / Export Modal -->
+  <div id="backup-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7,8,13,0.85); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center;">
+    <div class="card" style="width: 95%; max-width: 480px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+      <div class="card-title" style="margin-bottom: 0;">
+        <div class="card-title-left">
+          <i class="fa-solid fa-database" style="color: var(--color-primary);"></i>
+          <span>Data Backup Manager</span>
+        </div>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">
+        All your learning history, checks, notes, and lecture stats are cached in your local browser storage. Export them to a file for backups or transfer to another device.
+      </p>
+      
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="recall-btn" id="btn-export-json" style="width: 100%;">
+          <i class="fa-solid fa-file-export"></i> Export Progress File
+        </button>
+        <div style="border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <label style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); display: block;">Import Progress File</label>
+          <input type="file" id="import-file-input" style="font-size: 0.75rem; color: var(--text-muted); width: 100%;">
+        </div>
+      </div>
+      
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px;">
+        <button class="action-btn" id="btn-close-backup-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Script -->
+  <script src="curriculum_data.js"></script>
+  <!-- Application Core Script -->
+  <script src="app.js"></script>
+</body>
+</html>
